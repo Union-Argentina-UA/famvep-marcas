@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { join, dirname, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Buffer } from 'node:buffer'
+import sharp from 'sharp'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(SCRIPT_DIR, '..')
@@ -60,22 +61,28 @@ async function httpGetJson<T>(url: string): Promise<T | null> {
   return (await res.json()) as T
 }
 
-async function downloadImage(url: string, destPath: string): Promise<void> {
+/**
+ * Downloads an image, converts it to webp, resizes it if necessary and saves it.
+ */
+async function processAndSaveImage(url: string, destPath: string): Promise<void> {
   const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
-  const buf = Buffer.from(await res.arrayBuffer())
+  
+  const arrayBuffer = await res.arrayBuffer()
+  const inputBuffer = Buffer.from(arrayBuffer)
+
   await mkdir(dirname(destPath), { recursive: true })
-  await writeFile(destPath, buf)
+
+  // Forzar .webp, redimensionar a max 800px (manteniendo aspect ratio)
+  // y optimizar para web.
+  await sharp(inputBuffer)
+    .resize({ width: 800, withoutEnlargement: true })
+    .webp({ quality: 80, effort: 6 })
+    .toFile(destPath)
 }
 
-function extFromUrl(url: string): string {
-  try {
-    const u = new URL(url)
-    const ext = extname(decodeURIComponent(u.pathname)).toLowerCase()
-    return ['.jpg', '.jpeg', '.png', '.svg', '.webp'].includes(ext) ? ext : '.jpg'
-  } catch {
-    return '.jpg'
-  }
+function getWebpPath(baseDir: string, slug: string): string {
+  return `images/${baseDir}/${slug}.webp`
 }
 
 function sleep(ms: number): Promise<void> {
@@ -153,12 +160,11 @@ async function hydrateBrands(): Promise<boolean> {
       continue
     }
 
-    const ext = extFromUrl(found.url)
-    const destRel = `images/brands/${brand.slug}${ext}`
+    const destRel = getWebpPath('brands', brand.slug)
     const destAbs = join(ROOT, destRel)
 
     try {
-      await downloadImage(found.url, destAbs)
+      await processAndSaveImage(found.url, destAbs)
       brand.logoPath = destRel
       brand.source = 'wikipedia'
       changed = true
@@ -228,12 +234,11 @@ async function hydrateModels(): Promise<boolean> {
       continue
     }
 
-    const ext = extFromUrl(imageUrl)
-    const destRel = `images/models/${model.brandSlug}/${model.slug}${ext}`
+    const destRel = getWebpPath(`models/${model.brandSlug}`, model.slug)
     const destAbs = join(ROOT, destRel)
 
     try {
-      await downloadImage(imageUrl, destAbs)
+      await processAndSaveImage(imageUrl, destAbs)
       model.imagePath = destRel
       model.source = 'wikipedia'
       changed = true
@@ -250,6 +255,19 @@ async function hydrateModels(): Promise<boolean> {
   }
   return changed
 }
+
+async function main(): Promise<void> {
+  console.log('Hydrating brands (Wikidata P154)...')
+  const brandsChanged = await hydrateBrands()
+  console.log('Hydrating models (Wikipedia summary)...')
+  const modelsChanged = await hydrateModels()
+  console.log(brandsChanged || modelsChanged ? 'Catalog updated.' : 'No changes.')
+}
+
+main().catch((err) => {
+  console.error(err)
+  process.exit(1)
+})
 
 async function main(): Promise<void> {
   console.log('Hydrating brands (Wikidata P154)...')

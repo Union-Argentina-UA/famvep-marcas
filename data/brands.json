@@ -3,70 +3,70 @@
     "id": null,
     "slug": "ford",
     "name": "Ford",
-    "logoPath": "images/brands/ford.svg",
+    "logoPath": "images/brands/ford.webp",
     "source": "wikipedia"
   },
   {
     "id": null,
     "slug": "chevrolet",
     "name": "Chevrolet",
-    "logoPath": "images/brands/chevrolet.svg",
+    "logoPath": "images/brands/chevrolet.webp",
     "source": "wikipedia"
   },
   {
     "id": null,
     "slug": "fiat",
     "name": "Fiat",
-    "logoPath": "images/brands/fiat.svg",
+    "logoPath": "images/brands/fiat.webp",
     "source": "wikipedia"
   },
   {
     "id": null,
     "slug": "volkswagen",
     "name": "Volkswagen",
-    "logoPath": "images/brands/volkswagen.svg",
+    "logoPath": "images/brands/volkswagen.webp",
     "source": "wikipedia"
   },
   {
     "id": null,
     "slug": "renault",
     "name": "Renault",
-    "logoPath": "images/brands/renault.svg",
+    "logoPath": "images/brands/renault.webp",
     "source": "wikipedia"
   },
   {
     "id": null,
     "slug": "toyota",
     "name": "Toyota",
-    "logoPath": "images/brands/toyota.png",
+    "logoPath": "images/brands/toyota.webp",
     "source": "wikipedia"
   },
   {
     "id": null,
     "slug": "peugeot",
     "name": "Peugeot",
-    "logoPath": "images/brands/peugeot.png",
+    "logoPath": "images/brands/peugeot.webp",
     "source": "wikipedia"
   },
   {
     "id": null,
     "slug": "citroen",
     "name": "Citroen",
-    "logoPath": "images/brands/citroen.png",
+    "logoPath": "images/brands/citroen.webp",
     "source": "wikipedia"
   },
   {
     "id": null,
     "slug": "honda",
     "name": "Honda",
-    "logoPath": "images/brands/honda.svg",
+    "logoPath": "images/brands/honda.webp",
     "source": "wikipedia"
   },
   {
     "id": null,
     "slug": "nissan",
     "name": "Nissan",
-    "logoPath": "images/brands/nissan.svg",
+    "logoPath": "images/brands/nissan.webp",
     "source": "wikipedia"
   }
 ]

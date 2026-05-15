@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { join, dirname, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Buffer } from 'node:buffer'
+import sharp from 'sharp'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(SCRIPT_DIR, '..')
@@ -36,31 +37,33 @@ function usage(): never {
   process.exit(1)
 }
 
-function extFromUrl(url: string): string {
-  try {
-    const u = new URL(url)
-    const ext = extname(u.pathname).toLowerCase()
-    return ['.jpg', '.jpeg', '.png', '.svg', '.webp'].includes(ext) ? ext : '.jpg'
-  } catch {
-    return '.jpg'
-  }
-}
-
-async function download(url: string, dest: string): Promise<void> {
+/**
+ * Downloads an image, converts it to webp, resizes it if necessary and saves it.
+ */
+async function processAndSaveImage(url: string, destPath: string): Promise<void> {
   const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } })
   if (!res.ok) throw new Error(`download failed: HTTP ${res.status}`)
-  const buf = Buffer.from(await res.arrayBuffer())
-  await mkdir(dirname(dest), { recursive: true })
-  await writeFile(dest, buf)
+  
+  const arrayBuffer = await res.arrayBuffer()
+  const inputBuffer = Buffer.from(arrayBuffer)
+
+  await mkdir(dirname(destPath), { recursive: true })
+
+  // Forzar .webp, redimensionar a max 800px y optimizar
+  await sharp(inputBuffer)
+    .resize({ width: 800, withoutEnlargement: true })
+    .webp({ quality: 80, effort: 6 })
+    .toFile(destPath)
 }
 
 async function addBrand(slug: string, url: string, name: string): Promise<void> {
   const brands: Brand[] = JSON.parse(await readFile(BRANDS_FILE, 'utf-8'))
   const idx = brands.findIndex((b) => b.slug === slug)
-  const ext = extFromUrl(url)
-  const destRel = `images/brands/${slug}${ext}`
+  
+  // Siempre usamos extensión .webp
+  const destRel = `images/brands/${slug}.webp`
 
-  await download(url, join(ROOT, destRel))
+  await processAndSaveImage(url, join(ROOT, destRel))
 
   if (idx === -1) {
     if (!name) {
@@ -74,7 +77,7 @@ async function addBrand(slug: string, url: string, name: string): Promise<void> 
   }
 
   await writeFile(BRANDS_FILE, JSON.stringify(brands, null, 2) + '\n')
-  console.log(`brand ${slug} -> ${destRel}`)
+  console.log(`brand ${slug} -> ${destRel} (converted to webp)`)
 }
 
 async function addModel(slugPath: string, url: string, name: string): Promise<void> {
@@ -85,10 +88,11 @@ async function addModel(slugPath: string, url: string, name: string): Promise<vo
 
   const models: Model[] = JSON.parse(await readFile(MODELS_FILE, 'utf-8'))
   const idx = models.findIndex((m) => m.brandSlug === brandSlug && m.slug === modelSlug)
-  const ext = extFromUrl(url)
-  const destRel = `images/models/${brandSlug}/${modelSlug}${ext}`
+  
+  // Siempre usamos extensión .webp
+  const destRel = `images/models/${brandSlug}/${modelSlug}.webp`
 
-  await download(url, join(ROOT, destRel))
+  await processAndSaveImage(url, join(ROOT, destRel))
 
   if (idx === -1) {
     if (!name) {
@@ -109,7 +113,7 @@ async function addModel(slugPath: string, url: string, name: string): Promise<vo
   }
 
   await writeFile(MODELS_FILE, JSON.stringify(models, null, 2) + '\n')
-  console.log(`model ${slugPath} -> ${destRel}`)
+  console.log(`model ${slugPath} -> ${destRel} (converted to webp)`)
 }
 
 async function main(): Promise<void> {
