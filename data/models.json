@@ -1,1 +1,562 @@
-[]
+[
+  {
+    "brandSlug": "toyota",
+    "slug": "corolla-cross",
+    "name": "Corolla Cross",
+    "imagePath": "images/models/toyota/corolla-cross.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "toyota",
+    "slug": "hilux",
+    "name": "Hilux",
+    "imagePath": "images/models/toyota/hilux.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "toyota",
+    "slug": "sw4",
+    "name": "SW4",
+    "imagePath": "images/models/toyota/sw4.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "toyota",
+    "slug": "rav4",
+    "name": "RAV4",
+    "imagePath": "images/models/toyota/rav4.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "toyota",
+    "slug": "corolla",
+    "name": "Corolla",
+    "imagePath": "images/models/toyota/corolla.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "toyota",
+    "slug": "yaris",
+    "name": "Yaris",
+    "imagePath": "images/models/toyota/yaris.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "toyota",
+    "slug": "etios",
+    "name": "Etios",
+    "imagePath": "images/models/toyota/etios.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "toyota",
+    "slug": "gr86",
+    "name": "GR86",
+    "imagePath": "images/models/toyota/gr86.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "chevrolet",
+    "slug": "onix",
+    "name": "Onix",
+    "imagePath": "images/models/chevrolet/onix.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "chevrolet",
+    "slug": "tracker",
+    "name": "Tracker",
+    "imagePath": "images/models/chevrolet/tracker.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "chevrolet",
+    "slug": "s10",
+    "name": "S10",
+    "imagePath": "images/models/chevrolet/s10.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "chevrolet",
+    "slug": "cruze",
+    "name": "Cruze",
+    "imagePath": "images/models/chevrolet/cruze.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "chevrolet",
+    "slug": "spin",
+    "name": "Spin",
+    "imagePath": "images/models/chevrolet/spin.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "chevrolet",
+    "slug": "captiva",
+    "name": "Captiva",
+    "imagePath": "images/models/chevrolet/captiva.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "chevrolet",
+    "slug": "equinox",
+    "name": "Equinox",
+    "imagePath": "images/models/chevrolet/equinox.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "ford",
+    "slug": "ranger",
+    "name": "Ranger",
+    "imagePath": "images/models/ford/ranger.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "ford",
+    "slug": "ecosport",
+    "name": "EcoSport",
+    "imagePath": "images/models/ford/ecosport.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "ford",
+    "slug": "ka",
+    "name": "Ka",
+    "imagePath": "images/models/ford/ka.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "ford",
+    "slug": "focus",
+    "name": "Focus",
+    "imagePath": "images/models/ford/focus.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "ford",
+    "slug": "territory",
+    "name": "Territory",
+    "imagePath": "images/models/ford/territory.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "ford",
+    "slug": "maverick",
+    "name": "Maverick",
+    "imagePath": "images/models/ford/maverick.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "ford",
+    "slug": "fiesta",
+    "name": "Fiesta",
+    "imagePath": "images/models/ford/fiesta.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "ford",
+    "slug": "bronco",
+    "name": "Bronco",
+    "imagePath": "images/models/ford/bronco.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "volkswagen",
+    "slug": "amarok",
+    "name": "Amarok",
+    "imagePath": "images/models/volkswagen/amarok.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "volkswagen",
+    "slug": "gol",
+    "name": "Gol",
+    "imagePath": "images/models/volkswagen/gol.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "volkswagen",
+    "slug": "polo",
+    "name": "Polo",
+    "imagePath": "images/models/volkswagen/polo.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "volkswagen",
+    "slug": "t-cross",
+    "name": "T-Cross",
+    "imagePath": "images/models/volkswagen/t-cross.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "volkswagen",
+    "slug": "virtus",
+    "name": "Virtus",
+    "imagePath": "images/models/volkswagen/virtus.png",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "volkswagen",
+    "slug": "taos",
+    "name": "Taos",
+    "imagePath": "images/models/volkswagen/taos.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "volkswagen",
+    "slug": "vento",
+    "name": "Vento",
+    "imagePath": "images/models/volkswagen/vento.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "volkswagen",
+    "slug": "up",
+    "name": "Up",
+    "imagePath": "images/models/volkswagen/up.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "renault",
+    "slug": "duster",
+    "name": "Duster",
+    "imagePath": "images/models/renault/duster.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "renault",
+    "slug": "kwid",
+    "name": "Kwid",
+    "imagePath": "images/models/renault/kwid.png",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "renault",
+    "slug": "oroch",
+    "name": "Oroch",
+    "imagePath": "images/models/renault/oroch.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "renault",
+    "slug": "sandero",
+    "name": "Sandero",
+    "imagePath": "images/models/renault/sandero.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "renault",
+    "slug": "kangoo",
+    "name": "Kangoo",
+    "imagePath": "images/models/renault/kangoo.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "renault",
+    "slug": "koleos",
+    "name": "Koleos",
+    "imagePath": "images/models/renault/koleos.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "renault",
+    "slug": "logan",
+    "name": "Logan",
+    "imagePath": "images/models/renault/logan.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "renault",
+    "slug": "stepway",
+    "name": "Stepway",
+    "imagePath": null,
+    "source": null,
+    "year": null
+  },
+  {
+    "brandSlug": "fiat",
+    "slug": "cronos",
+    "name": "Cronos",
+    "imagePath": "images/models/fiat/cronos.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "fiat",
+    "slug": "strada",
+    "name": "Strada",
+    "imagePath": "images/models/fiat/strada.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "fiat",
+    "slug": "argo",
+    "name": "Argo",
+    "imagePath": "images/models/fiat/argo.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "fiat",
+    "slug": "pulse",
+    "name": "Pulse",
+    "imagePath": "images/models/fiat/pulse.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "fiat",
+    "slug": "mobi",
+    "name": "Mobi",
+    "imagePath": "images/models/fiat/mobi.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "fiat",
+    "slug": "palio",
+    "name": "Palio",
+    "imagePath": "images/models/fiat/palio.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "fiat",
+    "slug": "siena",
+    "name": "Siena",
+    "imagePath": "images/models/fiat/siena.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "fiat",
+    "slug": "toro",
+    "name": "Toro",
+    "imagePath": "images/models/fiat/toro.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "peugeot",
+    "slug": "208",
+    "name": "208",
+    "imagePath": "images/models/peugeot/208.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "peugeot",
+    "slug": "308",
+    "name": "308",
+    "imagePath": "images/models/peugeot/308.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "peugeot",
+    "slug": "2008",
+    "name": "2008",
+    "imagePath": "images/models/peugeot/2008.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "peugeot",
+    "slug": "3008",
+    "name": "3008",
+    "imagePath": "images/models/peugeot/3008.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "peugeot",
+    "slug": "5008",
+    "name": "5008",
+    "imagePath": "images/models/peugeot/5008.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "peugeot",
+    "slug": "partner",
+    "name": "Partner",
+    "imagePath": "images/models/peugeot/partner.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "citroen",
+    "slug": "c3",
+    "name": "C3",
+    "imagePath": "images/models/citroen/c3.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "citroen",
+    "slug": "c4",
+    "name": "C4",
+    "imagePath": "images/models/citroen/c4.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "citroen",
+    "slug": "c4-cactus",
+    "name": "C4 Cactus",
+    "imagePath": "images/models/citroen/c4-cactus.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "citroen",
+    "slug": "berlingo",
+    "name": "Berlingo",
+    "imagePath": "images/models/citroen/berlingo.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "citroen",
+    "slug": "c5-aircross",
+    "name": "C5 Aircross",
+    "imagePath": "images/models/citroen/c5-aircross.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "honda",
+    "slug": "hr-v",
+    "name": "HR-V",
+    "imagePath": "images/models/honda/hr-v.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "honda",
+    "slug": "cr-v",
+    "name": "CR-V",
+    "imagePath": "images/models/honda/cr-v.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "honda",
+    "slug": "civic",
+    "name": "Civic",
+    "imagePath": "images/models/honda/civic.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "honda",
+    "slug": "fit",
+    "name": "Fit",
+    "imagePath": "images/models/honda/fit.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "honda",
+    "slug": "city",
+    "name": "City",
+    "imagePath": "images/models/honda/city.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "honda",
+    "slug": "wr-v",
+    "name": "WR-V",
+    "imagePath": "images/models/honda/wr-v.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "nissan",
+    "slug": "kicks",
+    "name": "Kicks",
+    "imagePath": "images/models/nissan/kicks.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "nissan",
+    "slug": "frontier",
+    "name": "Frontier",
+    "imagePath": "images/models/nissan/frontier.png",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "nissan",
+    "slug": "x-trail",
+    "name": "X-Trail",
+    "imagePath": "images/models/nissan/x-trail.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "nissan",
+    "slug": "versa",
+    "name": "Versa",
+    "imagePath": "images/models/nissan/versa.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "nissan",
+    "slug": "march",
+    "name": "March",
+    "imagePath": "images/models/nissan/march.jpg",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "nissan",
+    "slug": "sentra",
+    "name": "Sentra",
+    "imagePath": "images/models/nissan/sentra.jpg",
+    "source": "wikipedia",
+    "year": null
+  }
+]
