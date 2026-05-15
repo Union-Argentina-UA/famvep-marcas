@@ -1,0 +1,12 @@
+[
+  { "id": null, "slug": "ford",       "name": "Ford",        "logoPath": null, "source": null },
+  { "id": null, "slug": "chevrolet",  "name": "Chevrolet",   "logoPath": null, "source": null },
+  { "id": null, "slug": "fiat",       "name": "Fiat",        "logoPath": null, "source": null },
+  { "id": null, "slug": "volkswagen", "name": "Volkswagen",  "logoPath": null, "source": null },
+  { "id": null, "slug": "renault",    "name": "Renault",     "logoPath": null, "source": null },
+  { "id": null, "slug": "toyota",     "name": "Toyota",      "logoPath": null, "source": null },
+  { "id": null, "slug": "peugeot",    "name": "Peugeot",     "logoPath": null, "source": null },
+  { "id": null, "slug": "citroen",    "name": "Citroen",     "logoPath": null, "source": null },
+  { "id": null, "slug": "honda",      "name": "Honda",       "logoPath": null, "source": null },
+  { "id": null, "slug": "nissan",     "name": "Nissan",      "logoPath": null, "source": null }
+]

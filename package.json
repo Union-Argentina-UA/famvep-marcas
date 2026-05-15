@@ -1,0 +1,16 @@
+{
+  "name": "famvep-autos",
+  "version": "0.1.0",
+  "description": "Catalogo estatico de imagenes de marcas y modelos de vehiculos para famvep",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "hydrate": "tsx scripts/fetch-wikipedia.ts",
+    "validate": "tsx scripts/validate-catalog.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
