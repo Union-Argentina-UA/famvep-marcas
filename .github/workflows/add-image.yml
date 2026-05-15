@@ -1,0 +1,56 @@
+name: Add image (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'Tipo: brand o model'
+        required: true
+        type: choice
+        options: [brand, model]
+      slug:
+        description: 'Slug. Para brand: solo slug (ej: ford). Para model: brandSlug/modelSlug (ej: ford/focus)'
+        required: true
+        type: string
+      image_url:
+        description: 'URL publica de la imagen a descargar'
+        required: true
+        type: string
+      name:
+        description: 'Nombre visible (obligatorio si es entrada nueva)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Add image
+        run: npm run add-image -- "${{ inputs.kind }}" "${{ inputs.slug }}" "${{ inputs.image_url }}" "${{ inputs.name }}"
+
+      - name: Validate catalog
+        run: npm run validate
+
+      - name: Commit changes
+        run: |
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: add image for ${{ inputs.kind }} ${{ inputs.slug }}"
+          git push

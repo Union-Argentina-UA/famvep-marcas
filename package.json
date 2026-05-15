@@ -6,7 +6,8 @@
   "private": true,
   "scripts": {
     "hydrate": "tsx scripts/fetch-wikipedia.ts",
-    "validate": "tsx scripts/validate-catalog.ts"
+    "validate": "tsx scripts/validate-catalog.ts",
+    "add-image": "tsx scripts/add-image.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
