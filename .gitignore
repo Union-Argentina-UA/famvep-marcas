@@ -5,3 +5,4 @@ dist/
 .env
 .env.local
 .tmp/
+.reportes_el-obrero/

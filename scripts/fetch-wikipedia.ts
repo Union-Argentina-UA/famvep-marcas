@@ -268,16 +268,3 @@ main().catch((err) => {
   console.error(err)
   process.exit(1)
 })
-
-async function main(): Promise<void> {
-  console.log('Hydrating brands (Wikidata P154)...')
-  const brandsChanged = await hydrateBrands()
-  console.log('Hydrating models (Wikipedia summary)...')
-  const modelsChanged = await hydrateModels()
-  console.log(brandsChanged || modelsChanged ? 'Catalog updated.' : 'No changes.')
-}
-
-main().catch((err) => {
-  console.error(err)
-  process.exit(1)
-})
