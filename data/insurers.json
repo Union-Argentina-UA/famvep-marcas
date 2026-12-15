@@ -138,5 +138,12 @@
     "name": "Cooperación Seguros",
     "logoPath": "images/insurers/cooperacion-seguros.webp",
     "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "boston-seguros",
+    "name": "Boston Seguros",
+    "logoPath": null,
+    "source": null
   }
 ]

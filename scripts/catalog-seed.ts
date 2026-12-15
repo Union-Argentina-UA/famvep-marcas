@@ -46,6 +46,12 @@ export const CATALOG_SEED: SeedBrand[] = [
   { name: 'Chery' },
   { name: 'DS', wikidataQuery: 'DS Automobiles' },
   { name: 'Iveco' },
+  { name: 'Chrysler' },
+  { name: 'Dacia' },
+  { name: 'Daewoo', wikidataQuery: 'Daewoo Motors' },
+  { name: 'Alfa Romeo' },
+  { name: 'ARO', wikidataQuery: 'ARO (automobile manufacturer)' },
+  { name: 'Asia', wikidataQuery: 'Asia Motors' },
 
   // --- motorcycles, logo only (Honda, Suzuki and BMW reuse the brand above) -
   { name: 'Yamaha', wikidataQuery: 'Yamaha Motor Company' },
@@ -64,6 +70,7 @@ export const CATALOG_SEED: SeedBrand[] = [
   { name: 'Ducati' },
   { name: 'Triumph', wikidataQuery: 'Triumph Motorcycles' },
   { name: 'Kymco' },
+  { name: 'Beta', wikidataQuery: 'Beta Motor' },
 
   // --- trucks, logo only (Mercedes-Benz, Ford, Volkswagen and Iveco above) --
   { name: 'Scania' },
@@ -107,4 +114,5 @@ export const INSURER_SEED: SeedInsurer[] = [
   { name: 'Orbis Seguros' },
   { name: 'ATM Seguros' },
   { name: 'Cooperación Seguros' },
+  { name: 'Boston Seguros', wikidataQuery: 'Boston Compañía Argentina de Seguros' },
 ]

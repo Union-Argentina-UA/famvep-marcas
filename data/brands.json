@@ -334,5 +334,54 @@
     "name": "JAC",
     "logoPath": "images/brands/jac.webp",
     "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "chrysler",
+    "name": "Chrysler",
+    "logoPath": "images/brands/chrysler.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "dacia",
+    "name": "Dacia",
+    "logoPath": "images/brands/dacia.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "daewoo",
+    "name": "Daewoo",
+    "logoPath": "images/brands/daewoo.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "alfa-romeo",
+    "name": "Alfa Romeo",
+    "logoPath": "images/brands/alfa-romeo.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "aro",
+    "name": "ARO",
+    "logoPath": "images/brands/aro.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "asia",
+    "name": "Asia",
+    "logoPath": "images/brands/asia.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "beta",
+    "name": "Beta",
+    "logoPath": "images/brands/beta.webp",
+    "source": "wikipedia"
   }
 ]
