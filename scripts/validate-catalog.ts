@@ -6,6 +6,7 @@ const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(SCRIPT_DIR, '..')
 const BRANDS_FILE = join(ROOT, 'data', 'brands.json')
 const MODELS_FILE = join(ROOT, 'data', 'models.json')
+const INSURERS_FILE = join(ROOT, 'data', 'insurers.json')
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]*$/
 const VALID_SOURCES: Array<unknown> = [null, 'wikipedia', 'manual']
@@ -61,6 +62,26 @@ async function main(): Promise<void> {
     }
   }
 
+  const insurers: BrandRaw[] = JSON.parse(await readFile(INSURERS_FILE, 'utf-8'))
+  const insurerSlugs = new Set<string>()
+  for (let i = 0; i < insurers.length; i++) {
+    const ins = insurers[i]!
+    if (typeof ins.slug !== 'string' || !SLUG_RE.test(ins.slug)) {
+      errors.push(`insurers[${i}].slug invalid: ${JSON.stringify(ins.slug)}`)
+      continue
+    }
+    if (insurerSlugs.has(ins.slug)) errors.push(`insurers[${i}].slug duplicate: "${ins.slug}"`)
+    insurerSlugs.add(ins.slug)
+
+    if (typeof ins.name !== 'string' || !ins.name) errors.push(`insurers[${i}].name missing`)
+    if (!VALID_SOURCES.includes(ins.source)) {
+      errors.push(`insurers[${i}].source invalid: ${JSON.stringify(ins.source)}`)
+    }
+    if (typeof ins.logoPath === 'string' && !(await fileExists(join(ROOT, ins.logoPath)))) {
+      errors.push(`insurers[${i}].logoPath file missing: ${ins.logoPath}`)
+    }
+  }
+
   const modelKeys = new Set<string>()
   for (let i = 0; i < models.length; i++) {
     const m = models[i]!
@@ -89,7 +110,7 @@ async function main(): Promise<void> {
     process.exit(1)
   }
 
-  console.log(`[ok] ${brands.length} brands, ${models.length} models — catalog valid`)
+  console.log(`[ok] ${brands.length} brands, ${models.length} models, ${insurers.length} insurers — catalog valid`)
 }
 
 main().catch((err) => {

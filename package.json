@@ -1,7 +1,7 @@
 {
-  "name": "famvep-autos",
+  "name": "famvep-marcas",
   "version": "0.1.0",
-  "description": "Catalogo estatico de imagenes de marcas y modelos de vehiculos para famvep",
+  "description": "Catalogo estatico de imagenes para famvep: marcas de vehiculos, modelos y aseguradoras",
   "type": "module",
   "private": true,
   "scripts": {

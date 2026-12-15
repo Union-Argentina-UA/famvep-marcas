@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: 'Tipo: brand o model'
+        description: 'Tipo: brand, model o insurer'
         required: true
         type: choice
-        options: [brand, model]
+        options: [brand, model, insurer]
       slug:
-        description: 'Slug. Para brand: solo slug (ej: ford). Para model: brandSlug/modelSlug (ej: ford/focus)'
+        description: 'Slug. Para brand/insurer: solo slug (ej: ford, sancor-seguros). Para model: brandSlug/modelSlug (ej: ford/focus)'
         required: true
         type: string
       image_url:
@@ -40,7 +40,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Add image
-        run: ppnpm run add-image "${{ inputs.kind }}" "${{ inputs.slug }}" "${{ inputs.image_url }}" "${{ inputs.name }}"
+        run: pnpm run add-image "${{ inputs.kind }}" "${{ inputs.slug }}" "${{ inputs.image_url }}" "${{ inputs.name }}"
 
       - name: Validate catalog
         run: pnpm run validate
