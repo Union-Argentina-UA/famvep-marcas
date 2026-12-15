@@ -145,5 +145,12 @@
     "name": "Boston Seguros",
     "logoPath": "images/insurers/boston-seguros.webp",
     "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "sura",
+    "name": "Sura",
+    "logoPath": "images/insurers/sura.webp",
+    "source": "manual"
   }
 ]
