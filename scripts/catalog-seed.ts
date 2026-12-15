@@ -115,4 +115,5 @@ export const INSURER_SEED: SeedInsurer[] = [
   { name: 'ATM Seguros' },
   { name: 'Cooperación Seguros' },
   { name: 'Boston Seguros', wikidataQuery: 'Boston Compañía Argentina de Seguros' },
+  { name: 'Sura', wikidataQuery: 'Seguros Sura' },
 ]
