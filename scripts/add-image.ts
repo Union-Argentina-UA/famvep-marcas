@@ -8,8 +8,9 @@ const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(SCRIPT_DIR, '..')
 const BRANDS_FILE = join(ROOT, 'data', 'brands.json')
 const MODELS_FILE = join(ROOT, 'data', 'models.json')
+const INSURERS_FILE = join(ROOT, 'data', 'insurers.json')
 const USER_AGENT =
-  'famvep-autos/0.1 (https://github.com/Union-Argentina-UA/famvep-autos)'
+  'famvep-marcas/0.1 (https://github.com/Union-Argentina-UA/famvep-marcas)'
 
 type Source = 'wikipedia' | 'manual' | null
 
@@ -34,6 +35,7 @@ function usage(): never {
   console.error('Usage:')
   console.error('  tsx scripts/add-image.ts brand <slug> <imageUrl> [name]')
   console.error('  tsx scripts/add-image.ts model <brandSlug/modelSlug> <imageUrl> [name]')
+  console.error('  tsx scripts/add-image.ts insurer <slug> <imageUrl> [name]')
   process.exit(1)
 }
 
@@ -56,18 +58,25 @@ async function processAndSaveImage(url: string, destPath: string): Promise<void>
     .toFile(destPath)
 }
 
-async function addBrand(slug: string, url: string, name: string): Promise<void> {
-  const brands: Brand[] = JSON.parse(await readFile(BRANDS_FILE, 'utf-8'))
+/** brand or insurer: same shape, different file and image folder */
+async function addLogo(
+  kind: 'brand' | 'insurer',
+  slug: string,
+  url: string,
+  name: string
+): Promise<void> {
+  const file = kind === 'brand' ? BRANDS_FILE : INSURERS_FILE
+  const brands: Brand[] = JSON.parse(await readFile(file, 'utf-8'))
   const idx = brands.findIndex((b) => b.slug === slug)
   
   // Siempre usamos extensión .webp
-  const destRel = `images/brands/${slug}.webp`
+  const destRel = `images/${kind === 'brand' ? 'brands' : 'insurers'}/${slug}.webp`
 
   await processAndSaveImage(url, join(ROOT, destRel))
 
   if (idx === -1) {
     if (!name) {
-      throw new Error(`Brand "${slug}" no esta en brands.json — el campo name es obligatorio para crearla`)
+      throw new Error(`${kind} "${slug}" no esta en ${file} — el campo name es obligatorio para crearlo`)
     }
     brands.push({ id: null, slug, name, logoPath: destRel, source: 'manual' })
   } else {
@@ -76,8 +85,8 @@ async function addBrand(slug: string, url: string, name: string): Promise<void> 
     if (name) brands[idx]!.name = name
   }
 
-  await writeFile(BRANDS_FILE, JSON.stringify(brands, null, 2) + '\n')
-  console.log(`brand ${slug} -> ${destRel} (converted to webp)`)
+  await writeFile(file, JSON.stringify(brands, null, 2) + '\n')
+  console.log(`${kind} ${slug} -> ${destRel} (converted to webp)`)
 }
 
 async function addModel(slugPath: string, url: string, name: string): Promise<void> {
@@ -120,8 +129,8 @@ async function main(): Promise<void> {
   const [kind, slug, url, name = ''] = process.argv.slice(2)
   if (!kind || !slug || !url) usage()
 
-  if (kind === 'brand') {
-    await addBrand(slug, url, name)
+  if (kind === 'brand' || kind === 'insurer') {
+    await addLogo(kind, slug, url, name)
   } else if (kind === 'model') {
     await addModel(slug, url, name)
   } else {

@@ -558,5 +558,53 @@
     "imagePath": "images/models/nissan/sentra.webp",
     "source": "wikipedia",
     "year": null
+  },
+  {
+    "brandSlug": "nissan",
+    "slug": "tiida",
+    "name": "Tiida",
+    "imagePath": "images/models/nissan/tiida.webp",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "nissan",
+    "slug": "note",
+    "name": "Note",
+    "imagePath": "images/models/nissan/note.webp",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "nissan",
+    "slug": "leaf",
+    "name": "Leaf",
+    "imagePath": "images/models/nissan/leaf.webp",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "nissan",
+    "slug": "pathfinder",
+    "name": "Pathfinder",
+    "imagePath": "images/models/nissan/pathfinder.webp",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "nissan",
+    "slug": "murano",
+    "name": "Murano",
+    "imagePath": "images/models/nissan/murano.webp",
+    "source": "wikipedia",
+    "year": null
+  },
+  {
+    "brandSlug": "nissan",
+    "slug": "patrol",
+    "name": "Patrol",
+    "imagePath": "images/models/nissan/patrol.webp",
+    "source": "wikipedia",
+    "year": null
   }
 ]

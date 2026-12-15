@@ -3,17 +3,27 @@ import { join, dirname, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Buffer } from 'node:buffer'
 import sharp from 'sharp'
+import { CATALOG_SEED, INSURER_SEED } from './catalog-seed'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(SCRIPT_DIR, '..')
 const BRANDS_FILE = join(ROOT, 'data', 'brands.json')
 const MODELS_FILE = join(ROOT, 'data', 'models.json')
+const INSURERS_FILE = join(ROOT, 'data', 'insurers.json')
 const USER_AGENT =
-  'famvep-autos/0.1 (https://github.com/Union-Argentina-UA/famvep-autos)'
+  'famvep-marcas/0.1 (https://github.com/Union-Argentina-UA/famvep-marcas)'
 
 type Source = 'wikipedia' | 'manual' | null
 
 interface Brand {
+  id: string | null
+  slug: string
+  name: string
+  logoPath: string | null
+  source: Source
+}
+
+interface Insurer {
   id: string | null
   slug: string
   name: string
@@ -85,37 +95,100 @@ function getWebpPath(baseDir: string, slug: string): string {
   return `images/${baseDir}/${slug}.webp`
 }
 
+/** lowercase, no accents, non-alphanumerics -> hyphen (same rule as famvep-app). */
+function toSlug(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
 function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms))
 }
 
-// --- brands: Wikidata P154 (logo image) -------------------------------------
+// --- seed: add missing brands/models from catalog-seed.ts -------------------
+
+async function syncSeed(): Promise<boolean> {
+  const brands: Brand[] = JSON.parse(await readFile(BRANDS_FILE, 'utf-8'))
+  const models: Model[] = JSON.parse(await readFile(MODELS_FILE, 'utf-8'))
+  const brandSlugs = new Set(brands.map((b) => b.slug))
+  const modelKeys = new Set(models.map((m) => `${m.brandSlug}/${m.slug}`))
+  let brandsChanged = false
+  let modelsChanged = false
+
+  for (const seed of CATALOG_SEED) {
+    const brandSlug = toSlug(seed.name)
+    if (!brandSlugs.has(brandSlug)) {
+      brands.push({ id: null, slug: brandSlug, name: seed.name, logoPath: null, source: null })
+      brandSlugs.add(brandSlug)
+      brandsChanged = true
+      console.log(`  add  ${brandSlug}`)
+    }
+
+    for (const modelName of seed.models ?? []) {
+      const slug = toSlug(modelName)
+      if (modelKeys.has(`${brandSlug}/${slug}`)) continue
+      models.push({ brandSlug, slug, name: modelName, imagePath: null, source: null, year: null })
+      modelKeys.add(`${brandSlug}/${slug}`)
+      modelsChanged = true
+      console.log(`  add  ${brandSlug}/${slug}`)
+    }
+  }
+
+  const insurers: Insurer[] = JSON.parse(await readFile(INSURERS_FILE, 'utf-8'))
+  const insurerSlugs = new Set(insurers.map((i) => i.slug))
+  let insurersChanged = false
+  for (const seed of INSURER_SEED) {
+    const slug = toSlug(seed.name)
+    if (insurerSlugs.has(slug)) continue
+    insurers.push({ id: null, slug, name: seed.name, logoPath: null, source: null })
+    insurerSlugs.add(slug)
+    insurersChanged = true
+    console.log(`  add  insurer ${slug}`)
+  }
+
+  if (brandsChanged) await writeFile(BRANDS_FILE, JSON.stringify(brands, null, 2) + '\n')
+  if (modelsChanged) await writeFile(MODELS_FILE, JSON.stringify(models, null, 2) + '\n')
+  if (insurersChanged) await writeFile(INSURERS_FILE, JSON.stringify(insurers, null, 2) + '\n')
+  return brandsChanged || modelsChanged || insurersChanged
+}
+
+// --- logos (brands, insurers): Wikidata P154 -------------------------------
 
 const MANUFACTURER_HINTS = [
-  'manufacturer',
+  'manufactur', // manufacturer, manufacturing
   'automobile',
   'automotive',
   'car brand',
+  'marque',
   'car company',
   'motor',
   'vehicle',
   'cars',
 ]
 
-function isManufacturerDescription(desc: string | undefined): boolean {
-  if (!desc) return false
-  const lower = desc.toLowerCase()
-  return MANUFACTURER_HINTS.some((h) => lower.includes(h))
+const INSURER_HINTS = ['insur', 'seguro', 'asegur', 'financial services']
+
+interface LogoTarget {
+  slug: string
+  name: string
+  logoPath: string | null
+  source: Source
 }
 
-async function searchWikidataManufacturer(query: string): Promise<string | null> {
+/** first search result whose description contains one of `hints` */
+async function searchWikidata(query: string, hints: string[]): Promise<string | null> {
   const url = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(query)}&language=en&type=item&limit=10&format=json`
   const data = await httpGetJson<WikidataSearchResponse>(url)
   if (!data?.search?.length) return null
 
-  // primer candidato cuya descripcion sugiera "fabricante de autos"
   for (const c of data.search) {
-    if (isManufacturerDescription(c.description)) return c.id
+    const desc = c.description?.toLowerCase()
+    if (desc && hints.some((h) => desc.includes(h))) return c.id
   }
   return null
 }
@@ -128,11 +201,12 @@ async function getWikidataLogoUrl(qid: string): Promise<string | null> {
   return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}`
 }
 
-async function findBrandLogo(name: string): Promise<{ url: string; via: string } | null> {
-  const queries = [name, `${name} Motor Company`, `${name} Automobiles`, `${name} (car manufacturer)`]
-
+async function findLogo(
+  queries: string[],
+  hints: string[]
+): Promise<{ url: string; via: string } | null> {
   for (const q of queries) {
-    const qid = await searchWikidataManufacturer(q)
+    const qid = await searchWikidata(q, hints)
     if (!qid) {
       await sleep(150)
       continue
@@ -144,42 +218,83 @@ async function findBrandLogo(name: string): Promise<{ url: string; via: string }
   return null
 }
 
-async function hydrateBrands(): Promise<boolean> {
-  const brands: Brand[] = JSON.parse(await readFile(BRANDS_FILE, 'utf-8'))
+/**
+ * Fills `logoPath` for every entry of `file` that has none, saving the logo
+ * under images/<dir>/<slug>.webp. `queriesFor` lists the Wikidata searches to try.
+ */
+async function hydrateLogos(
+  file: string,
+  dir: string,
+  queriesFor: (item: LogoTarget) => string[],
+  hints: string[]
+): Promise<boolean> {
+  const items: LogoTarget[] = JSON.parse(await readFile(file, 'utf-8'))
   let changed = false
 
-  for (const brand of brands) {
-    if (brand.logoPath) {
-      console.log(`  skip ${brand.slug}: already has image (${brand.source ?? 'unknown'})`)
+  for (const item of items) {
+    if (item.logoPath) {
+      console.log(`  skip ${item.slug}: already has image (${item.source ?? 'unknown'})`)
       continue
     }
 
-    const found = await findBrandLogo(brand.name)
+    const found = await findLogo(queriesFor(item), hints)
     if (!found) {
-      console.warn(`  miss ${brand.slug}: no Wikidata logo found`)
+      console.warn(`  miss ${item.slug}: no Wikidata logo found`)
       continue
     }
 
-    const destRel = getWebpPath('brands', brand.slug)
+    const destRel = getWebpPath(dir, item.slug)
     const destAbs = join(ROOT, destRel)
 
     try {
       await processAndSaveImage(found.url, destAbs)
-      brand.logoPath = destRel
-      brand.source = 'wikipedia'
+      item.logoPath = destRel
+      item.source = 'wikipedia'
       changed = true
-      console.log(`  ok   ${brand.slug} -> ${destRel} (via ${found.via})`)
+      console.log(`  ok   ${item.slug} -> ${destRel} (via ${found.via})`)
     } catch (err) {
-      console.warn(`  fail ${brand.slug}: ${(err as Error).message}`)
+      console.warn(`  fail ${item.slug}: ${(err as Error).message}`)
     }
 
     await sleep(500)
   }
 
   if (changed) {
-    await writeFile(BRANDS_FILE, JSON.stringify(brands, null, 2) + '\n')
+    await writeFile(file, JSON.stringify(items, null, 2) + '\n')
   }
   return changed
+}
+
+function hydrateBrands(): Promise<boolean> {
+  const queryBySlug = new Map(CATALOG_SEED.map((s) => [toSlug(s.name), s.wikidataQuery]))
+  return hydrateLogos(
+    BRANDS_FILE,
+    'brands',
+    (b) => {
+      const extra = queryBySlug.get(b.slug)
+      return [
+        ...(extra ? [extra] : []),
+        b.name,
+        `${b.name} Motor Company`,
+        `${b.name} Automobiles`,
+        `${b.name} (car manufacturer)`,
+      ]
+    },
+    MANUFACTURER_HINTS
+  )
+}
+
+function hydrateInsurers(): Promise<boolean> {
+  const queryBySlug = new Map(INSURER_SEED.map((s) => [toSlug(s.name), s.wikidataQuery]))
+  return hydrateLogos(
+    INSURERS_FILE,
+    'insurers',
+    (i) => {
+      const extra = queryBySlug.get(i.slug)
+      return [...(extra ? [extra] : []), i.name]
+    },
+    INSURER_HINTS
+  )
 }
 
 // --- models: Wikipedia REST summary (lead image suele ser la foto del auto) -
@@ -257,11 +372,15 @@ async function hydrateModels(): Promise<boolean> {
 }
 
 async function main(): Promise<void> {
+  console.log('Syncing catalog-seed.ts...')
+  const seedChanged = await syncSeed()
   console.log('Hydrating brands (Wikidata P154)...')
   const brandsChanged = await hydrateBrands()
   console.log('Hydrating models (Wikipedia summary)...')
   const modelsChanged = await hydrateModels()
-  console.log(brandsChanged || modelsChanged ? 'Catalog updated.' : 'No changes.')
+  console.log('Hydrating insurers (Wikidata P154)...')
+  const insurersChanged = await hydrateInsurers()
+  console.log(seedChanged || brandsChanged || modelsChanged || insurersChanged ? 'Catalog updated.' : 'No changes.')
 }
 
 main().catch((err) => {

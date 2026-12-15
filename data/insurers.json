@@ -1,0 +1,149 @@
+[
+  {
+    "id": null,
+    "slug": "la-caja",
+    "name": "La Caja",
+    "logoPath": "images/insurers/la-caja.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "sancor-seguros",
+    "name": "Sancor Seguros",
+    "logoPath": "images/insurers/sancor-seguros.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "federacion-patronal",
+    "name": "Federación Patronal",
+    "logoPath": "images/insurers/federacion-patronal.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "san-cristobal-seguros",
+    "name": "San Cristóbal Seguros",
+    "logoPath": "images/insurers/san-cristobal-seguros.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "rivadavia-seguros",
+    "name": "Rivadavia Seguros",
+    "logoPath": "images/insurers/rivadavia-seguros.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "la-segunda",
+    "name": "La Segunda",
+    "logoPath": "images/insurers/la-segunda.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "mapfre",
+    "name": "Mapfre",
+    "logoPath": "images/insurers/mapfre.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "allianz",
+    "name": "Allianz",
+    "logoPath": "images/insurers/allianz.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "zurich",
+    "name": "Zurich",
+    "logoPath": "images/insurers/zurich.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "mercantil-andina",
+    "name": "Mercantil Andina",
+    "logoPath": "images/insurers/mercantil-andina.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "provincia-seguros",
+    "name": "Provincia Seguros",
+    "logoPath": "images/insurers/provincia-seguros.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "rio-uruguay-seguros",
+    "name": "Río Uruguay Seguros",
+    "logoPath": "images/insurers/rio-uruguay-seguros.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "galicia-seguros",
+    "name": "Galicia Seguros",
+    "logoPath": "images/insurers/galicia-seguros.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "nacion-seguros",
+    "name": "Nación Seguros",
+    "logoPath": "images/insurers/nacion-seguros.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "meridional-seguros",
+    "name": "Meridional Seguros",
+    "logoPath": "images/insurers/meridional-seguros.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "experta-seguros",
+    "name": "Experta Seguros",
+    "logoPath": "images/insurers/experta-seguros.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "integrity-seguros",
+    "name": "Integrity Seguros",
+    "logoPath": "images/insurers/integrity-seguros.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "orbis-seguros",
+    "name": "Orbis Seguros",
+    "logoPath": "images/insurers/orbis-seguros.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "atm-seguros",
+    "name": "ATM Seguros",
+    "logoPath": "images/insurers/atm-seguros.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "cooperacion-seguros",
+    "name": "Cooperación Seguros",
+    "logoPath": "images/insurers/cooperacion-seguros.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "boston-seguros",
+    "name": "Boston Seguros",
+    "logoPath": "images/insurers/boston-seguros.webp",
+    "source": "manual"
+  }
+]

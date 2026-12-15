@@ -68,5 +68,320 @@
     "name": "Nissan",
     "logoPath": "images/brands/nissan.webp",
     "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "audi",
+    "name": "Audi",
+    "logoPath": "images/brands/audi.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "bmw",
+    "name": "BMW",
+    "logoPath": "images/brands/bmw.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "mercedes-benz",
+    "name": "Mercedes-Benz",
+    "logoPath": "images/brands/mercedes-benz.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "jeep",
+    "name": "Jeep",
+    "logoPath": "images/brands/jeep.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "ram",
+    "name": "RAM",
+    "logoPath": "images/brands/ram.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "dodge",
+    "name": "Dodge",
+    "logoPath": "images/brands/dodge.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "kia",
+    "name": "Kia",
+    "logoPath": "images/brands/kia.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "hyundai",
+    "name": "Hyundai",
+    "logoPath": "images/brands/hyundai.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "suzuki",
+    "name": "Suzuki",
+    "logoPath": "images/brands/suzuki.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "mitsubishi",
+    "name": "Mitsubishi",
+    "logoPath": "images/brands/mitsubishi.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "chery",
+    "name": "Chery",
+    "logoPath": "images/brands/chery.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "ds",
+    "name": "DS",
+    "logoPath": "images/brands/ds.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "iveco",
+    "name": "Iveco",
+    "logoPath": "images/brands/iveco.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "yamaha",
+    "name": "Yamaha",
+    "logoPath": "images/brands/yamaha.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "kawasaki",
+    "name": "Kawasaki",
+    "logoPath": "images/brands/kawasaki.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "motomel",
+    "name": "Motomel",
+    "logoPath": "images/brands/motomel.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "zanella",
+    "name": "Zanella",
+    "logoPath": "images/brands/zanella.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "corven",
+    "name": "Corven",
+    "logoPath": "images/brands/corven.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "gilera",
+    "name": "Gilera",
+    "logoPath": "images/brands/gilera.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "keller",
+    "name": "Keller",
+    "logoPath": "images/brands/keller.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "bajaj",
+    "name": "Bajaj",
+    "logoPath": "images/brands/bajaj.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "tvs",
+    "name": "TVS",
+    "logoPath": "images/brands/tvs.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "ktm",
+    "name": "KTM",
+    "logoPath": "images/brands/ktm.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "benelli",
+    "name": "Benelli",
+    "logoPath": "images/brands/benelli.webp",
+    "source": "manual"
+  },
+  {
+    "id": null,
+    "slug": "royal-enfield",
+    "name": "Royal Enfield",
+    "logoPath": "images/brands/royal-enfield.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "harley-davidson",
+    "name": "Harley-Davidson",
+    "logoPath": "images/brands/harley-davidson.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "ducati",
+    "name": "Ducati",
+    "logoPath": "images/brands/ducati.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "triumph",
+    "name": "Triumph",
+    "logoPath": "images/brands/triumph.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "kymco",
+    "name": "Kymco",
+    "logoPath": "images/brands/kymco.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "scania",
+    "name": "Scania",
+    "logoPath": "images/brands/scania.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "volvo",
+    "name": "Volvo",
+    "logoPath": "images/brands/volvo.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "man",
+    "name": "MAN",
+    "logoPath": "images/brands/man.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "agrale",
+    "name": "Agrale",
+    "logoPath": "images/brands/agrale.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "foton",
+    "name": "Foton",
+    "logoPath": "images/brands/foton.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "hino",
+    "name": "Hino",
+    "logoPath": "images/brands/hino.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "daf",
+    "name": "DAF",
+    "logoPath": "images/brands/daf.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "international",
+    "name": "International",
+    "logoPath": "images/brands/international.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "jac",
+    "name": "JAC",
+    "logoPath": "images/brands/jac.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "chrysler",
+    "name": "Chrysler",
+    "logoPath": "images/brands/chrysler.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "dacia",
+    "name": "Dacia",
+    "logoPath": "images/brands/dacia.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "daewoo",
+    "name": "Daewoo",
+    "logoPath": "images/brands/daewoo.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "alfa-romeo",
+    "name": "Alfa Romeo",
+    "logoPath": "images/brands/alfa-romeo.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "aro",
+    "name": "ARO",
+    "logoPath": "images/brands/aro.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "asia",
+    "name": "Asia",
+    "logoPath": "images/brands/asia.webp",
+    "source": "wikipedia"
+  },
+  {
+    "id": null,
+    "slug": "beta",
+    "name": "Beta",
+    "logoPath": "images/brands/beta.webp",
+    "source": "wikipedia"
   }
 ]
