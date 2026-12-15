@@ -65,7 +65,7 @@ Las entradas con `source: "manual"` nunca son pisadas por la hidratacion automat
 ## Setup local
 
 ```bash
-npm install
-npm run hydrate     # corre fetch-wikipedia (cuando este implementado)
-npm run validate    # valida schema de los JSON
+pnpm install
+pnpm run hydrate     # corre fetch-wikipedia (cuando este implementado)
+pnpm run validate    # valida schema de los JSON
 ```

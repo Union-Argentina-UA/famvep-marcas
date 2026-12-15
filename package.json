@@ -16,5 +16,6 @@
   },
   "dependencies": {
     "sharp": "^0.34.5"
-  }
+  },
+  "packageManager": "pnpm@12.16.1"
 }

@@ -14,18 +14,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v6
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
+          cache: 'pnpm'
 
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
 
       - name: Run hydration
-        run: npm run hydrate
+        run: pnpm run hydrate
 
       - name: Validate catalog
-        run: npm run validate
+        run: pnpm run validate
 
       - name: Commit changes
         run: |
